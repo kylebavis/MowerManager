@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d AS build
 WORKDIR /src
 COPY src/MowerManager/MowerManager.csproj src/MowerManager/
 RUN dotnet restore src/MowerManager/MowerManager.csproj
@@ -10,7 +10,7 @@ COPY global.json ./
 COPY tests/ tests/
 RUN dotnet test --project tests/MowerManager.Tests/MowerManager.Tests.csproj
 
-FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine@sha256:d39b72ad1534fa0faf52b488bffb0762df7ba269d120f0338713d4dda2a41bf5 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine@sha256:2ed709f1f77e0d3fd033bbf28d8b183ad636e0fe7aae11eb6a58c78b5d5ea11c AS final
 WORKDIR /app
 RUN apk upgrade --no-cache ca-certificates
 RUN mkdir /data && chown $APP_UID /data
